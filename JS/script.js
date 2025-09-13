@@ -14,8 +14,19 @@ Applicare de controlli sull'input dell'utente */
 /* prompt utente */
 const numeroKmStr = prompt("Dammi il numero dei Km");
 const etaStr = prompt("Dimmi la tua età");
-const numeroKm = parseInt (numeroKmStr);
-const eta = parseInt (etaStr);
+
+if (isNaN (numeroKmStr)) {
+    console.log("Inserisci un numero! Ricarica la pagina!");
+} else {
+    const numeroKm = parseInt (numeroKmStr);
+}
+
+if (isNaN (etaStr)) {
+    console.log(`Inserisci un numero! Ricarica la pagina!`);
+} else {
+    const eta = parseInt (etaStr);
+}
+
 
 /*scope */
 let message= ""
