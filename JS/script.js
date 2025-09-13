@@ -15,44 +15,38 @@ Applicare de controlli sull'input dell'utente */
 const numeroKmStr = prompt("Dammi il numero dei Km");
 const etaStr = prompt("Dimmi la tua età");
 
-if (isNaN (numeroKmStr)) {
+if (isNaN(numeroKmStr) || isNaN(etaStr)) {
     console.log("Inserisci un numero! Ricarica la pagina!");
 } else {
-    const numeroKm = parseInt (numeroKmStr);
+    const numeroKm = parseInt(numeroKmStr);
+    const eta = parseInt(etaStr);
+
+    /*scope */
+    let message = ""
+
+
+    /*dati*/
+    const costoKm = 0.21
+    const scontoMin = 20
+    const scontoOver = 40
+    let prezzoFinale
+
+    /*calcolo prezzo biglietto*/
+    const prezzoBiglietto = numeroKm * costoKm
+
+    /*condizionale*/
+    if (eta < 18) {
+        prezzoFinale = prezzoBiglietto - (prezzoBiglietto * scontoMin / 100);
+    } else if (eta >= 65) {
+        prezzoFinale = prezzoBiglietto - (prezzoBiglietto * scontoOver / 100);
+    } else if (eta > 18 && eta < 65) {
+        prezzoFinale = prezzoBiglietto;
+    }
+
+    /*prezzo con decimali*/
+    const prezzoFinaleCorretto = prezzoFinale.toFixed(2);
+
+    /*output*/
+    message = `Il prezzo del Biglietto è di ${prezzoFinaleCorretto}€`;
+    console.log(message);
 }
-
-if (isNaN (etaStr)) {
-    console.log(`Inserisci un numero! Ricarica la pagina!`);
-} else {
-    const eta = parseInt (etaStr);
-}
-
-
-/*scope */
-let message= ""
-
-
-/*dati*/
-const costoKm = 0.21
-const scontoMin = 20
-const scontoOver = 40
-let prezzoFinale 
-
-/*calcolo prezzo biglietto*/
-const prezzoBiglietto = numeroKm * costoKm
-
-/*condizionale*/
-if (eta < 18 ) {
-    prezzoFinale = prezzoBiglietto - (prezzoBiglietto * scontoMin / 100);
-} else if (eta >= 65){
-    prezzoFinale = prezzoBiglietto - (prezzoBiglietto * scontoOver / 100);
-} else if (eta > 18 && eta < 65) {
-    prezzoFinale = prezzoBiglietto; 
-}
-
-/*prezzo con decimali*/
-const prezzoFinaleCorretto = prezzoFinale.toFixed(2);
-
-/*output*/
-message = `Il prezzo del Biglietto è di ${prezzoFinaleCorretto}€`;
-console.log(message);
